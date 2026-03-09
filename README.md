@@ -1,85 +1,142 @@
 # Employee Payroll System (SQL + Python + SQLite)
 
-## Project Overview
+## 📌 Project Overview
 
-I developed this **Employee Payroll System** as a database project to demonstrate how SQL can be used to manage employee payroll information efficiently. The system stores and manages data related to employees, departments, salaries, and attendance, and it also performs payroll calculations.
+The **Employee Payroll System** is a mini database project that manages employee records, department information, salary details, attendance, and payroll calculations.
+This project demonstrates how **SQL can be integrated with Python** to perform database operations and generate payroll reports.
 
-I implemented this project using **Python, SQLite, and SQL queries in Google Colab**, which allowed me to create and interact with a relational database without installing any external database software.
-
----
-
-# Project Objectives
-
-The main objectives of this project were:
-
-* To design a simple relational database for payroll management
-* To store employee and department information
-* To manage salary and attendance records
-* To calculate employee net salary using SQL queries
-* To generate payroll reports using joins and calculations
+The project is implemented in **Google Colab using Python and SQLite**, making it easy to run without installing any database software.
 
 ---
 
-# Technologies Used
+# 🎯 Project Objectives
 
-In this project, I used the following technologies:
+* Store employee information
+* Manage departments within an organization
+* Track employee attendance
+* Maintain salary records
+* Calculate employee net salary
+* Generate payroll reports
+
+---
+
+# 🛠 Technologies Used
 
 * **Python**
-* **SQL**
 * **SQLite**
+* **SQL**
 * **Pandas**
 * **Google Colab**
 
 ---
 
-# Database Structure
+# 📂 Project Structure
 
-The system consists of four main tables.
-
-### 1. Departments
-
-This table stores department details such as department ID and department name.
-
-### 2. Employees
-
-This table stores employee information including employee ID, employee name, department, designation, and joining date.
-
-### 3. Salary
-
-This table contains salary components such as basic salary, HRA, bonus, and deductions for each employee.
-
-### 4. Attendance
-
-This table tracks employee attendance including the number of days present in a month.
+```
+Employee-Payroll-System
+│
+├── payroll_system.ipynb        # Google Colab notebook
+├── payroll_system.db           # SQLite database (created automatically)
+└── README.md                   # Project documentation
+```
 
 ---
 
-# Salary Calculation
+# 🗄 Database Design
 
-In this project, I calculated the **Net Salary** of employees using the following formula:
+The project consists of the following tables:
+
+### 1. Departments
+
+Stores department details.
+
+| Column    | Type                  |
+| --------- | --------------------- |
+| dept_id   | INTEGER (Primary Key) |
+| dept_name | TEXT                  |
+
+---
+
+### 2. Employees
+
+Stores employee information.
+
+| Column      | Type                  |
+| ----------- | --------------------- |
+| emp_id      | INTEGER (Primary Key) |
+| emp_name    | TEXT                  |
+| dept_id     | INTEGER (Foreign Key) |
+| designation | TEXT                  |
+| join_date   | TEXT                  |
+
+---
+
+### 3. Salary
+
+Stores salary components of employees.
+
+| Column       | Type                  |
+| ------------ | --------------------- |
+| salary_id    | INTEGER (Primary Key) |
+| emp_id       | INTEGER (Foreign Key) |
+| basic_salary | INTEGER               |
+| hra          | INTEGER               |
+| bonus        | INTEGER               |
+| deductions   | INTEGER               |
+
+---
+
+### 4. Attendance
+
+Tracks employee attendance.
+
+| Column       | Type                  |
+| ------------ | --------------------- |
+| att_id       | INTEGER (Primary Key) |
+| emp_id       | INTEGER (Foreign Key) |
+| month        | TEXT                  |
+| days_present | INTEGER               |
+
+---
+
+# 💰 Salary Calculation
+
+Net Salary is calculated using the formula:
 
 ```
 Net Salary = Basic Salary + HRA + Bonus − Deductions
 ```
 
-I used SQL joins to combine employee and salary tables and compute the final payroll report.
+SQL Query used:
+
+```sql
+SELECT 
+e.emp_name,
+d.dept_name,
+s.basic_salary,
+s.hra,
+s.bonus,
+s.deductions,
+(s.basic_salary + s.hra + s.bonus - s.deductions) AS net_salary
+FROM employees e
+JOIN departments d ON e.dept_id = d.dept_id
+JOIN salary s ON e.emp_id = s.emp_id;
+```
 
 ---
 
-# Key Features
+# 📊 Features
 
-The system provides the following functionalities:
-
-* Employee data management
-* Department management
-* Salary record maintenance
-* Attendance tracking
-* Payroll report generation
-* Identification of the highest paid employee
+* Employee Management
+* Department Management
+* Salary Records
+* Attendance Tracking
+* Payroll Report Generation
+* Highest Paid Employee Analysis
 
 ---
 
-# How to Run the Project
+# ▶ How to Run the Project
 
 
 To run this project in Google Colab, follow these steps:
@@ -101,35 +158,45 @@ Run the payroll report query to calculate the net salary of each employee by com
 Execute additional queries to analyze the data, such as finding the highest-paid employee or listing employees from a specific department.
 
 Finally, close the database connection after all queries have been executed successfully.
+---
+
+# 📈 Example Outputs
+
+The project generates the following outputs:
+
+* Employee table
+* Department table
+* Salary table
+* Payroll report with net salary
+* Highest paid employee
+* Employees from IT department
 
 ---
 
-# Learning Outcomes
+# 🚀 Skills Demonstrated
 
-Through this project, I practiced and improved my understanding of:
+This project demonstrates key **Data Analyst and SQL skills**:
 
 * SQL table creation
-* Data insertion and querying
 * SQL joins
-* Payroll calculations using SQL
-* Database handling using Python
-* Data display using Pandas
+* Data insertion
+* Salary calculations
+* Database querying
+* Python + SQL integration
+* Data analysis with Pandas
 
 ---
 
-# Future Improvements
+# 📚 Future Improvements
 
-In the future, I plan to improve this project by:
-
-* Adding more employee records for analysis
-* Creating visualizations for payroll data
-* Developing a simple web interface
-* Adding monthly and yearly payroll reports
+* Add more employee records
+* Create salary dashboards using Matplotlib
+* Build a web interface using Flask or React
+* Add monthly payroll reports
 
 ---
 
-# Author
+# 👨‍💻 Author
 
-**M. Keerthi**
+**M Keerthi**
 
-Final Year Student interested in **Data Analytics, SQL, and Software Development**.
